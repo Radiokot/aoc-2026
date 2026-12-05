@@ -7,9 +7,3 @@ sourceSets {
         kotlin.srcDir("src")
     }
 }
-
-tasks {
-    wrapper {
-        gradleVersion = "9.9.3"
-    }
-}

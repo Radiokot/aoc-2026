@@ -43,3 +43,32 @@ Somewhat counterintuitive to me is that the top right and the bottom left vertic
 move across both X and Y by the rotation value, but the bottom right one stays at the same Y
 yet moves twice as much across X. It's weird but if you look at the 4x4 square rotation from the example,
 that's exactly what happens.
+
+## [Day 4](https://adventofcode.com/2026/day/3/)
+
+1. For a barcode, a working instruction is the shortest substring of the barcode from the left,
+that, if repeated, matches the barcode colors;
+2. The problem doesn't actually ask for an instruction, just for its length.
+
+Usually, first parts can be solved with bruteforce, and I solved the first part this way.
+For every possible instruction length, starting from 1 to barcode length,
+I check every possible instruction bruteforcing all the `?`s (6 possible colors).
+So, if the instruction (barcode substring) is `??r?`, my program checks up to 6x6x6 instructions, and so on.
+There are not many `?`s in first part barcodes, to the answer is produced instantly.
+
+As for the second part – again, usually bruteforce doesn't work for second parts. 
+Even on the example, my first part solution runs for a minute or so to find the 16-color instruction.
+But the thing is, in order to check if a supposed instruction (barcode substring) works,
+you don't have to actually substitute all the `?`s in it. And it is not needed for the answer either,
+as the only thing that matters is the instruction length.
+
+An instruction works if every color in it matches colors in the barcode at the same position
+when the instruction is repeated (the step is the instruction length):
+- Concrete color in an instruction matches itself or `?` in the barcode.
+  Let's say you check instruction color `r` – it matches if at its positions 
+  the barcode only has `r`s, or only `r`s and `?`s;
+- Unknown color in an instruction matches any single color or `?` in the barcode.
+  So it matches if at its positions the barcode only has `?`s,
+  or only `?`s and one single color (doesn't matter which).
+
+This check is very fast. Mine instruction was 1613 colors long.
