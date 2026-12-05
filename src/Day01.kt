@@ -1,21 +1,28 @@
 fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
+    fun part1(input: InputStrings): Any {
+        return input
+            .groupingBy(String::toInt)
+            .eachCount()
+            .toList()
+            .sortedByDescending { (_, count) -> count }
+            .take(3)
+            .fold(1) { result, (id, _) -> result * id}
     }
 
-    fun part2(input: List<String>): Int {
-        return input.size
+    fun part2(input: InputStrings): Any {
+        return input
+            .groupingBy(String::toInt)
+            .eachCount()
+            .toList()
+            .sortedByDescending { (_, count) -> count }
+            .takeLast(3)
+            .fold(1) { result, (id, _) -> result * id}
     }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
+    val input =
+        readInput("Day01")
+//        readInput("Day01_test")
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
-
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
     part1(input).println()
     part2(input).println()
 }

@@ -1,16 +1,17 @@
 #set( $Code = "bar" )
 fun main() {
-    fun part1(input: List<String>): Int {
+    fun part1(input: InputStrings): Any {
         return input.size
     }
 
-    fun part2(input: List<String>): Int {
+    fun part2(input: InputStrings): Any {
         return input.size
     }
 
-    check(part1(listOf("...")) == 1)
+    val input =
+        readInput("Day${Day}_test")
+//        readInput("Day$Day")
 
-    val input = readInput("Day$Day")
     part1(input).println()
     part2(input).println()
 }
