@@ -121,3 +121,16 @@ The final placement of the 2026 light was the answer.
     <img src="day06_2_1.webp" width="400" />
     <img src="day06_2_2.webp" width="400" />
 </p>
+
+## [Day 7](https://adventofcode.com/2026/day/7)
+
+For the first part it's enough to correctly parse the instructions and recursively find the position of `SHOVEL`.
+
+It took me an hour to realize the second part is an equation system problem.
+This is a great progress, as it took me much longer to realize the same for some of the previous years problems. 
+I took my [last year solution with the Z3 solver](https://github.com/Radiokot/aoc-2025/blob/main/README.md#day-10) as a reference
+and got the answer.
+
+Caveats:
+1. Z3 constants and equations must use real numbers, not integers (found on Reddit);
+2. Points have multiple instructions. Do not store instructions as `Map<PointName, Instruction>`.
