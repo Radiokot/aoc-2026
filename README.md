@@ -171,3 +171,20 @@ Now the question can be repeated for the index YYY and so on and so on, until th
 points to a letter in the seed. It always does. 
 
 So the answer to the second part is asking for letters from password start index password length times.
+
+## [Day 9](https://adventofcode.com/2026/day/9)
+
+For the first part, considering the 2D experience of previous years,
+I decided to build a 3X map from the beginning. Hoped it would pay off in the second part.
+I also added border around the map to avoid boundaries checks or `getOrNull()` when querying neighbors.
+Took me a while to figure out all the rules for deduction
+(where a trace absolutely can go, and where it absolutely can't).
+The solution ended up quite bulky.
+
+I skipped the second part for now. As I understood, I must either implement a path finding algorithm
+that can revert the path on failure up to the last fork location,
+and keep track of confirmed failed trace positions.
+I remember doing it in one of the previous years, and I'm very reluctant to do this today.
+
+Roman Elizarov and Reddit members also tell there's some input properties that make the solution easier,
+but I don't notice these properties yet.
