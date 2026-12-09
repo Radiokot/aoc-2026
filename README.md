@@ -134,3 +134,40 @@ and got the answer.
 Caveats:
 1. Z3 constants and equations must use real numbers, not integers (found on Reddit);
 2. Points have multiple instructions. Do not store instructions as `Map<PointName, Instruction>`.
+
+## [Day 8](https://adventofcode.com/2026/day/8)
+
+Just implement the extension algorithm the problem describes to get the first part answer.
+
+It took me long to understand the proper part 2 solution.
+I spent too much time trying to optimize the generation. Of course, you can discard one char at a step
+from the beginning of the string, but it grows faster. So I tried to figure out whether after certain step
+more data can be discarded. But it only gave me incorrect results.
+
+I understood that each letter at each step can be traced back to the original seed in not so many steps.
+Yet "how" didn't click for me for a long time, although I saw great visualizations on Reddit.
+
+Now I understand it. To solve the second part, I kept in mind this property of the password generation:
+Each step, for its input, takes letters that once were earlier step output.
+I called step input (what step reads) and step output (what it appends) head and tail:
+
+```
+abcdeacb
+  ^^^        head = indices 2..4 = "cde"
+abcdeacbedc
+        ^^^  tail = indices 8..10 = "edc"
+```
+
+Every letter in a step tail is a letter from this step head. Having that a head is a reversed tail,
+if there's a letter index in a step head, it's possible to calculate the index of the same letter in the head.
+Do you see where it's going?
+I ask "what's the letter at index XXX?". 
+A simple loop starts doing extension steps (only tracking length, not the actual content)
+and very quickly finds a step which contains index XXX at its tail.
+Now it's possible to calculate index YYY of the same letter in the step head.
+This index, YYY, is much smaller than XXX, because step head is much closer to the start.
+So the answer is "the letter at index XXX is the same as at index YYY".
+Now the question can be repeated for the index YYY and so on and so on, until the index in question
+points to a letter in the seed. It always does. 
+
+So the answer to the second part is asking for letters from password start index password length times.
